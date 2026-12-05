@@ -23,3 +23,19 @@ class WheelSpeed(_message.Message):
     stamp_ns: int
     rev_per_s: float
     def __init__(self, stamp_ns: _Optional[int] = ..., rev_per_s: _Optional[float] = ...) -> None: ...
+
+class SteeringAngle(_message.Message):
+    __slots__ = ("stamp_ns", "angle_rad")
+    STAMP_NS_FIELD_NUMBER: _ClassVar[int]
+    ANGLE_RAD_FIELD_NUMBER: _ClassVar[int]
+    stamp_ns: int
+    angle_rad: float
+    def __init__(self, stamp_ns: _Optional[int] = ..., angle_rad: _Optional[float] = ...) -> None: ...
+
+class GpsFix(_message.Message):
+    __slots__ = ("header", "position")
+    HEADER_FIELD_NUMBER: _ClassVar[int]
+    POSITION_FIELD_NUMBER: _ClassVar[int]
+    header: _common_pb2.Header
+    position: _common_pb2.GeoPoint
+    def __init__(self, header: _Optional[_Union[_common_pb2.Header, _Mapping]] = ..., position: _Optional[_Union[_common_pb2.GeoPoint, _Mapping]] = ...) -> None: ...

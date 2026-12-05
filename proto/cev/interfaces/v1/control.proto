@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package cev.interfaces.v1;
+
+import "cev/interfaces/v1/common.proto";
+
+// cev/commands/control
+// What the driver should do now. Teleop turns this into Pico duty.
+message AckermannCommand {
+  Header header = 1;
+  // Front wheel angle; positive turns left.
+  double steering_angle_rad = 2;
+  // Negative while reversing.
+  double speed_mps = 3;
+}

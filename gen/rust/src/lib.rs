@@ -65,6 +65,19 @@ pub struct GeoPoint {
     #[prost(double, optional, tag="3")]
     pub altitude_m: ::core::option::Option<f64>,
 }
+/// cev/commands/control
+/// What the driver should do now. Teleop turns this into Pico duty.
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct AckermannCommand {
+    #[prost(message, optional, tag="1")]
+    pub header: ::core::option::Option<Header>,
+    /// Front wheel angle; positive turns left.
+    #[prost(double, tag="2")]
+    pub steering_angle_rad: f64,
+    /// Negative while reversing.
+    #[prost(double, tag="3")]
+    pub speed_mps: f64,
+}
 #[derive(Clone, Copy, PartialEq, ::prost::Message)]
 pub struct RangeNode {
     #[prost(float, tag="1")]
@@ -168,6 +181,17 @@ pub struct Transform {
     pub translation: ::core::option::Option<Vector3>,
     #[prost(message, optional, tag="3")]
     pub rotation: ::core::option::Option<Quaternion>,
+}
+/// cev/localization/pose
+/// Rear axle on the ground. z_m is optional height of that point.
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct Pose2Stamped {
+    #[prost(message, optional, tag="1")]
+    pub header: ::core::option::Option<Header>,
+    #[prost(message, optional, tag="2")]
+    pub pose: ::core::option::Option<Pose2>,
+    #[prost(double, optional, tag="3")]
+    pub z_m: ::core::option::Option<f64>,
 }
 // Planning messages: goals in, paths and status out.
 // units are in SI, angles are radians, world frame (x east, y north),
@@ -308,8 +332,27 @@ pub struct Imu {
 pub struct WheelSpeed {
     #[prost(uint64, tag="1")]
     pub stamp_ns: u64,
-    /// positive => forward motion
+    /// positive => forward motion.
+    /// Published on cev/sensors/wheels/left_rpm and right_rpm. The key still says
+    /// rpm; this field is revolutions per second.
     #[prost(double, tag="2")]
     pub rev_per_s: f64,
+}
+/// cev/sensors/steering/steering_angle
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct SteeringAngle {
+    #[prost(uint64, tag="1")]
+    pub stamp_ns: u64,
+    /// Front wheel angle; positive turns left.
+    #[prost(double, tag="2")]
+    pub angle_rad: f64,
+}
+/// cev/sensors/gps/position
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GpsFix {
+    #[prost(message, optional, tag="1")]
+    pub header: ::core::option::Option<Header>,
+    #[prost(message, optional, tag="2")]
+    pub position: ::core::option::Option<GeoPoint>,
 }
 // @@protoc_insertion_point(module)

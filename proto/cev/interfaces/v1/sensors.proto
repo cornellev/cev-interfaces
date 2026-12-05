@@ -14,6 +14,21 @@ message Imu {
 
 message WheelSpeed {
   uint64 stamp_ns = 1;
-  // positive => forward motion
+  // positive => forward motion.
+  // Published on cev/sensors/wheels/left_rpm and right_rpm. The key still says
+  // rpm; this field is revolutions per second.
   double rev_per_s = 2;
+}
+
+// cev/sensors/steering/steering_angle
+message SteeringAngle {
+  uint64 stamp_ns = 1;
+  // Front wheel angle; positive turns left.
+  double angle_rad = 2;
+}
+
+// cev/sensors/gps/position
+message GpsFix {
+  Header header = 1;
+  GeoPoint position = 2;
 }

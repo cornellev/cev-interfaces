@@ -34,7 +34,19 @@ converting arbitrary types into raw bytes.
 |---|---|---|---|
 | cev/sensors/imu | imu data | `Imu` | timestamp + floats for each of the accelerometer data (f/b, l/r, u/d) and gyroscope (roll pitch yaw) - 6dof |
 | cev/sensors/wheels/left_rpm | left wheel rpm | `WheelSpeed` | timestamp + rotations/s, float |
-| cev/sensors/wheels/right_rpm | right wheel rpm | `WheelSpeed` | timestamp + rotations/s, float |
+| cev/sensors/wheels/right_rpm | right wheel rpm | `WheelSpeed` | timestamp + rotations/s, float. The key says rpm; the field is rev/s |
+| cev/sensors/steering/steering_angle | steering angle | `SteeringAngle` | timestamp + front wheel angle, radians, positive left |
+| cev/sensors/gps/position | gps fix | `GpsFix` | header + WGS84 `GeoPoint` |
+
+`proto/cev/interfaces/v1/localization.proto`:
+| topic | data name | type | type vague description |
+|---|---|---|---|
+| cev/localization/pose | rear axle pose | `Pose2Stamped` | header + `Pose2` + optional height |
+
+`proto/cev/interfaces/v1/control.proto`:
+| topic | data name | type | type vague description |
+|---|---|---|---|
+| cev/commands/control | drive command | `AckermannCommand` | header + steering (rad, positive left) + speed (m/s, negative reverses) |
 
 `proto/cev/interfaces/v1/lidar.proto`:
 | topic | data name | type | type vague description |

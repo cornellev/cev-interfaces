@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package cev.interfaces.v1;
+
+import "cev/interfaces/v1/common.proto";
+
+// cev/localization/pose
+// Rear axle on the ground. z_m is optional height of that point.
+message Pose2Stamped {
+  Header header = 1;
+  Pose2 pose = 2;
+  optional double z_m = 3;
+}

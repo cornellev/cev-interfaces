@@ -25,7 +25,7 @@ _sym_db = _symbol_database.Default()
 from cev.interfaces.v1 import common_pb2 as cev_dot_interfaces_dot_v1_dot_common__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x1f\x63\x65v/interfaces/v1/sensors.proto\x12\x11\x63\x65v.interfaces.v1\x1a\x1e\x63\x65v/interfaces/v1/common.proto\"\x86\x01\n\x03Imu\x12\x10\n\x08stamp_ns\x18\x01 \x01(\x04\x12\x37\n\x13linear_acceleration\x18\x02 \x01(\x0b\x32\x1a.cev.interfaces.v1.Vector3\x12\x34\n\x10\x61ngular_velocity\x18\x03 \x01(\x0b\x32\x1a.cev.interfaces.v1.Vector3\"1\n\nWheelSpeed\x12\x10\n\x08stamp_ns\x18\x01 \x01(\x04\x12\x11\n\trev_per_s\x18\x02 \x01(\x01\x62\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x1f\x63\x65v/interfaces/v1/sensors.proto\x12\x11\x63\x65v.interfaces.v1\x1a\x1e\x63\x65v/interfaces/v1/common.proto\"\x86\x01\n\x03Imu\x12\x10\n\x08stamp_ns\x18\x01 \x01(\x04\x12\x37\n\x13linear_acceleration\x18\x02 \x01(\x0b\x32\x1a.cev.interfaces.v1.Vector3\x12\x34\n\x10\x61ngular_velocity\x18\x03 \x01(\x0b\x32\x1a.cev.interfaces.v1.Vector3\"1\n\nWheelSpeed\x12\x10\n\x08stamp_ns\x18\x01 \x01(\x04\x12\x11\n\trev_per_s\x18\x02 \x01(\x01\"4\n\rSteeringAngle\x12\x10\n\x08stamp_ns\x18\x01 \x01(\x04\x12\x11\n\tangle_rad\x18\x02 \x01(\x01\"b\n\x06GpsFix\x12)\n\x06header\x18\x01 \x01(\x0b\x32\x19.cev.interfaces.v1.Header\x12-\n\x08position\x18\x02 \x01(\x0b\x32\x1b.cev.interfaces.v1.GeoPointb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -36,4 +36,8 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_IMU']._serialized_end=221
   _globals['_WHEELSPEED']._serialized_start=223
   _globals['_WHEELSPEED']._serialized_end=272
+  _globals['_STEERINGANGLE']._serialized_start=274
+  _globals['_STEERINGANGLE']._serialized_end=326
+  _globals['_GPSFIX']._serialized_start=328
+  _globals['_GPSFIX']._serialized_end=426
 # @@protoc_insertion_point(module_scope)
